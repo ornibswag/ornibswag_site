@@ -1,16 +1,16 @@
 :root {
-  --hex-width: 6rem;
-  --hex-height: 5rem;
+  --hex-width: 7rem;
+  --hex-height: 6rem;
   --border-size: 0.0625rem;
 }
 
 body {
-  margin: 0;
+  margin: 0px;
   display: flex;
   height: 100vh;
-  background: #f0ece2;
-  align-items: center;
+  background-image: url(geocities95-dithered.svg);
   justify-content: center;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
 }
 
 .grid {
@@ -18,7 +18,7 @@ body {
   align-items: center;
 }
 
-.row:not(:first-child) {
+.column:not(:first-child) {
   /* Hex width * 25% (clipped part) - border for overlap */
   margin-left: calc(-0.25 * var(--hex-width) - var(--border-size));
 }
@@ -32,7 +32,7 @@ body {
     75% 100%,
     25% 100%,
     0% 50%
-  ); /* Use: https://bennettfeely.com/clippy/ */
+  );
 }
 
 .hex {
@@ -44,16 +44,47 @@ body {
   }
 }
 
-/* Used for aligning the grid */
 .hex:not(.fake-hex) {
   position: relative;
-  background: #c7b198; /* Border color */
+  background: #5843E5;
 
-  /* Pseudo element for the inner hex because borders don’t work on clipped elements */
+  /* center icons inside the hexagon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* create a local stacking context so z-index: -1 stays inside the hex */
+  z-index: 1;
+
   &::before {
     content: "";
     position: absolute;
-    background: #dfd3c3; /* Hex color */
+    background: #000000;
     inset: var(--border-size);
+
+    /* push the inner background BEHIND the icons */
+    z-index: -1;
   }
 }
+
+.grid {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* optional even spacing around the heading */
+}
+
+.grid .column {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 0; /* avoids pulling a column unevenly when separated by the heading */
+}
+
+.grid-heading {
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+  color: white;
+}
+
