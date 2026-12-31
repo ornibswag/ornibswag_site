@@ -1,7 +1,7 @@
 :root {
   --hex-width: 7rem;
   --hex-height: 6rem;
-  --border-size: 0.0625rem;
+  --border-size: 2px;
 }
 
 body {
@@ -10,7 +10,7 @@ body {
   height: 100vh;
   background-image: url(geocities95-dithered.svg);
   justify-content: center;
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .grid {
@@ -38,11 +38,22 @@ body {
 .hex {
   width: var(--hex-width);
   height: var(--hex-height);
+  text-decoration: none;
 
   &:not(:first-child) {
     margin-top: calc(-1 * var(--border-size));
   }
 }
+
+.hex p{
+  color: white;
+}
+
+.hex p:hover,
+.hex p:focus {
+  color: #7467ca;
+}
+
 
 .hex:not(.fake-hex) {
   position: relative;
@@ -93,4 +104,48 @@ body {
 /* prevent first column after the heading from pulling left into the text */
 .grid-heading + .column {
   margin-left: 0;
+}
+
+.navbar {
+	display: flex;
+	position: fixed;
+	text-align: center;
+	align-items: stretch; 
+	justify-content: flex-start;
+	min-height: 50px;
+	height: auto;
+	width: 75%;
+	gap: clamp(8px, 2vw, 23px);
+	margin: 0;
+	text-align: center;
+	top: 0px;
+	flex-wrap: wrap;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.navbar a:hover,
+.navbar a:focus {
+  color: #7467ca;
+}
+
+.main {
+  display: flex;
+  position: fixed;
+  border: 2px solid #5843E5;
+  background-color: #000000;
+  height: fit-content;
+  width: 60%;
+  margin-top: 5%;
+}
+
+.main p{
+  color: white;
+  margin: 10px;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.5;
 }
