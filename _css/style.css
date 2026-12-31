@@ -70,21 +70,27 @@ body {
 .grid {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* optional even spacing around the heading */
 }
 
-.grid .column {
-  flex: 1 1 0;
+.column {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-left: 0; /* avoids pulling a column unevenly when separated by the heading */
+  flex-shrink: 0;
+}
+
+/* interlock adjacent columns */
+.column:not(:first-child) {
+  margin-left: calc(-0.25 * var(--hex-width) - var(--border-size));
 }
 
 .grid-heading {
-  margin: 0;
+  margin: 0 1.25rem;
   flex-shrink: 0;
   text-align: center;
   color: white;
 }
 
+/* prevent first column after the heading from pulling left into the text */
+.grid-heading + .column {
+  margin-left: 0;
+}
