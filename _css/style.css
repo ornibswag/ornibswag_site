@@ -1,6 +1,6 @@
 :root {
-  --hex-width: 7rem;
-  --hex-height: 6rem;
+  --hex-width: clamp(3.5rem, 14vw, 7rem);
+  --hex-height: calc(var(--hex-width) * (6 / 7));
   --border-size: 2px;
 }
 
@@ -45,8 +45,10 @@ body {
   }
 }
 
-.hex p{
+.hex p {
   color: white;
+  font-size: clamp(0.65rem, 1.4vw, 1rem);
+  margin: 0;
 }
 
 .hex p:hover,
@@ -95,10 +97,15 @@ body {
 }
 
 .grid-heading {
-  margin: 0 1.25rem;
-  flex-shrink: 0;
-  text-align: center;
-  color: white;
+  min-width: 0;
+  width: clamp(14rem, 24vw, 42rem);
+  flex-shrink: 1;
+}
+
+.grid-heading svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* prevent first column after the heading from pulling left into the text */
